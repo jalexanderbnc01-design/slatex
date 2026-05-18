@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@keyframes scan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+
+@keyframes glitch-1 {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes glitch-2 {
+  0% { transform: translate(0); }
+  20% { transform: translate(2px, -2px); }
+  40% { transform: translate(2px, 2px); }
+  60% { transform: translate(-2px, -2px); }
+  80% { transform: translate(-2px, 2px); }
+  100% { transform: translate(0); }
+}
+
+.animate-scan {
+  animation: scan 3s linear infinite;
+}
+
+.animate-glitch-1 {
+  animation: glitch-1 0.4s infinite linear alternate-reverse;
+}
+
+.animate-glitch-2 {
+  animation: glitch-2 0.3s infinite linear alternate-reverse;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ai-cyan: #3ecfcf;
+  --color-ai-blue: #2563eb;
+  --color-ai-red: #ef4444;
+  --color-ai-gold: #f59e0b;
+  --color-ai-bg: #0a0b0d;
+  --color-ai-surface: #0c0d10;
+  --color-ai-module: #0d0f12;
+  --color-ai-border: #1a1c1e;
+  --color-ai-muted: #666666;
+
+  --animation-shimmer: shimmer 2.5s linear infinite;
+  --animation-blink: blink 4s infinite;
+}
+
+@keyframes blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+.animate-blink {
+  animation: var(--animation-blink);
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%) skewX(-20deg); }
+  50% { transform: translateX(100%) skewX(-20deg); }
+  100% { transform: translateX(100%) skewX(-20deg); }
+}
+
+.frosted-glass {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-card {
+  @apply rounded-xl border border-white/10 bg-white/5 backdrop-blur-md;
+}
+
+@layer base {
+  body {
+    @apply bg-ai-bg text-[#e0e0e0] font-sans selection:bg-ai-cyan/30;
+  }
+}
+
+.glow-cyan {
+  text-shadow: 0 0 10px rgba(62, 207, 207, 0.5);
+}
+
+.glow-box-cyan {
+  box-shadow: 0 0 20px rgba(62, 207, 207, 0.15);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-2px, -2px); }
+  50% { transform: translate(2px, 2px); }
+  75% { transform: translate(-2px, 2px); }
+}
+
+.animate-shake {
+  animation: shake 0.2s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+.panel-mask {
+  mask-image: linear-gradient(to bottom, black 90%, transparent 100%);
+}

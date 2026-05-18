@@ -1,0 +1,8 @@
+{
+  "name": "AI System Face Dashboard",
+  "description": "An active intelligence operating system interface with a thinking AI core, tactical HUD, and real-time data flows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
